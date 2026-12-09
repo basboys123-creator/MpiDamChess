@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MATRIKS QUEST</title>
+<meta name="claude:search" content="Game edukasi matematika bergaya papan dam (checkers) untuk kelas XI SMA. Siswa menjawab soal matriks agar bidak boleh bergerak, mengumpulkan poin, lalu mengisi refleksi dan melihat hasil akhir. Mirip kuis interaktif atau game dam edukasi.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#120a2e;--p:#6d3df0;--b:#2f6bff;--g:#ffc83d;--w:#f7f5ff;--r:#ff4d5e;--card:#1f1550;--ok:#1f7a4d;--no:#8e2540;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 15% 0,#3a1d9c 0,transparent 45%),radial-gradient(circle at 90% 100%,#1c3fa8 0,transparent 45%),var(--bg);color:var(--w);font:600 16px/1.55 Nunito,system-ui,sans-serif}
+h1,h2,h3,.logo{font-family:"Baloo 2",system-ui,sans-serif;margin:.2em 0}
+h1{font-size:clamp(2.4rem,9vw,4.6rem);line-height:1;font-weight:800;color:var(--g);letter-spacing:.02em}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 14px;max-width:1000px;margin:auto}
+.logo{color:var(--g);font-weight:800;font-size:1.2rem}
+.scr{display:none;max-width:1000px;margin:auto;padding:8px 14px 40px}.scr.on{display:block}
+.card{background:var(--card);border:1px solid #ffffff22;border-radius:20px;padding:20px;margin-bottom:14px}
+.btn{background:linear-gradient(135deg,var(--p),var(--b));color:#fff;border:0;border-radius:14px;padding:12px 20px;font:800 1rem Nunito,sans-serif;cursor:pointer;margin:4px 4px 4px 0}
+.btn.g{background:var(--g);color:#2a1a00}.btn.o{background:transparent;border:2px solid #ffffff55}.btn.sm{padding:7px 12px;font-size:.85rem}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+.chips span{display:inline-block;background:#ffffff1a;border-radius:99px;padding:3px 14px;margin:3px 4px 3px 0;font-size:.9rem}
+.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:20px;align-items:center;padding:20px 0}
+.hero .art{text-align:center;font-size:1.6rem}
+@media(max-width:760px){.hero{grid-template-columns:1fr}}
+.mx i{display:inline-grid;vertical-align:middle;border:2px solid var(--w);border-top-color:transparent;border-bottom-color:transparent;border-radius:12px;padding:2px 10px;gap:2px 12px;font-style:normal;margin:0 3px}
+.mx b{text-align:center;font-weight:800}
+s.dr,s.db{display:inline-block;width:34px;height:34px;border-radius:50%;text-decoration:none}
+s.dr{background:radial-gradient(circle at 35% 30%,#ff8d98,#d81f35)}s.db{background:radial-gradient(circle at 35% 30%,#8fb3ff,#1747d6)}
+.row{display:flex;flex-wrap:wrap;gap:22px;justify-content:center;text-align:center;margin:12px 0}
+.gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.gr div{background:#ffffff12;border-radius:14px;padding:10px;text-align:center}
+.ex{background:#ffffff14;border-left:5px solid var(--g);border-radius:10px;padding:10px 14px}
+ul.ob{padding-left:20px}ul.ob li{margin:6px 0}
+.nav{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between}
+label.rd,.lvb{display:inline-block;border:2px solid #ffffff44;border-radius:12px;padding:8px 14px;margin:4px 6px 4px 0;cursor:pointer;background:transparent;color:var(--w);font:800 1rem Nunito}
+label.rd:has(input:checked),.lvb.on{border-color:var(--g);background:#ffc83d33}
+label.rd input{accent-color:#ffc83d}
+input[type=text],select,textarea{width:100%;background:#0d0724;color:var(--w);border:2px solid #ffffff33;border-radius:12px;padding:10px;font:600 1rem Nunito;margin:4px 0 10px}
+.gm{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start}
+@media(max-width:860px){.gm{grid-template-columns:1fr}}
+#bw{position:relative;width:min(92vw,68vh,560px);aspect-ratio:1;margin:auto;border:6px solid var(--g);border-radius:14px;overflow:hidden;box-shadow:0 10px 40px #0008}
+#bd{display:grid;grid-template-columns:repeat(8,1fr);width:100%;height:100%}
+.cl.dk{background:#4b2fa8}.cl.lt{background:#e9e3ff}
+.cl.can{box-shadow:inset 0 0 0 4px var(--g)}.cl.sel{background:#8a63ff}
+.cl.dest{background:#2c9f6b;cursor:pointer;box-shadow:inset 0 0 0 4px #fff8}
+#pl{position:absolute;inset:0;pointer-events:none}
+.pc{position:absolute;width:12.5%;height:12.5%;display:flex;align-items:center;justify-content:center;transition:left .45s ease,top .45s ease,opacity .4s,transform .4s}
+.pc i{width:78%;height:78%;border-radius:50%;box-shadow:0 4px 0 #0006,inset 0 0 0 4px #ffffff55;display:flex;align-items:center;justify-content:center;font-style:normal}
+.pc.r i{background:radial-gradient(circle at 35% 30%,#ff8d98,#d81f35)}.pc.b i{background:radial-gradient(circle at 35% 30%,#8fb3ff,#1747d6)}
+.pc.k i::after{content:"♛";color:var(--g);font-size:clamp(14px,3.6vw,28px)}
+.pc.sel i{outline:4px solid var(--g)}.pc.gone{opacity:0;transform:scale(.2)}
+.pcd{display:flex;justify-content:space-between;align-items:center;border:2px solid #ffffff22;border-radius:14px;padding:8px 12px;margin-bottom:8px;background:#ffffff0d}
+.pcd.act{border-color:var(--g);background:#ffc83d22}.pts{font:800 1.8rem "Baloo 2",sans-serif;color:var(--g)}
+.dot{display:inline-block;width:14px;height:14px;border-radius:50%}.dot.b{background:#2f6bff}.dot.r{background:#ff4d5e}
+#ev{background:#ffffff14;border-radius:12px;padding:10px 12px;margin-bottom:10px;min-height:3.2em}
+.bar{height:12px;background:#ffffff22;border-radius:9px;overflow:hidden}.bar div{height:100%;background:linear-gradient(90deg,var(--b),var(--g));width:0;transition:width .5s}
+.ov{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;z-index:50;padding:14px}.ov.on{display:flex}
+.md{max-width:640px;width:100%;max-height:90vh;overflow:auto;margin:0}
+.op{display:block;width:100%;text-align:left;background:#ffffff14;color:var(--w);border:2px solid #ffffff33;border-radius:12px;padding:10px 14px;margin:8px 0;font:700 1rem Nunito;cursor:pointer}
+.op:hover{border-color:var(--g)}.op.ok{background:var(--ok);border-color:#5eea9f}.op.no{background:var(--no);border-color:#ff7a95}.op.dim{opacity:.55;cursor:default}
+.fok{color:#7dffb4;font-weight:800;margin:6px 0}.fno{color:#ff9db0;font-weight:800;margin:6px 0}
+.tag{display:inline-block;background:var(--g);color:#2a1a00;border-radius:99px;padding:2px 12px;font-weight:800;font-size:.85rem}
+.em{display:flex;gap:8px;margin:4px 0 12px}.em button{font-size:1.8rem;background:#ffffff14;border:2px solid transparent;border-radius:14px;padding:4px 10px;cursor:pointer}.em button.on{border-color:var(--g);background:#ffc83d33;transform:scale(1.12)}
+.big{font:800 3.4rem "Baloo 2",sans-serif;color:var(--g);line-height:1}.big small{font-size:1.2rem;color:var(--w)}
+.st{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.st div{background:#ffffff12;border-radius:12px;padding:8px;text-align:center}.st b{display:block;font-size:1.5rem}
+.mot{background:#ffffff14;border-radius:12px;padding:10px}
+.pop{position:fixed;top:30%;left:50%;font:800 2.6rem "Baloo 2",sans-serif;color:var(--g);text-shadow:0 3px 0 #000a;animation:up 1s forwards;pointer-events:none;z-index:80}
+@keyframes up{from{transform:translate(-50%,0)}to{transform:translate(-50%,-80px);opacity:0}}
+.cf{position:fixed;top:-20px;width:10px;height:14px;z-index:90;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@media(prefers-reduced-motion:reduce){.pc,.bar div{transition:none}.cf{display:none}}
+</style></head><body>
+<div class="top"><span class="logo">♟ MATRIKS QUEST</span><span><button class="btn o sm" id="mus" aria-pressed="false">🎵 Musik: Mati</button><button class="btn o sm" onclick="openM('help')">❓ Petunjuk</button></span></div>
+
+<section class="scr on" id="menu"><div class="hero"><div>
+<h1>MATRIKS QUEST</h1><h2>Petualangan Menaklukkan Dunia Matriks</h2>
+<p class="chips"><span>Kelas XI SMA</span><span>Matematika</span><span>Game Catur Dam</span></p>
+<p>Jawab soal matriks dengan benar agar bidakmu boleh melangkah, lalu kalahkan bidak lawan seperti permainan dam sesungguhnya.</p>
+<button class="btn g" onclick="go('tujuan')">Mulai Belajar</button><button class="btn" onclick="go('setup')">Langsung Main</button><button class="btn o" onclick="openM('help')">Petunjuk Permainan</button></div>
+<div class="art card">A = <span id="art"></span></div></div></section>
+
+<section class="scr" id="tujuan"><div class="card"><h2>Tujuan Pembelajaran</h2><p>Setelah menggunakan media ini, kamu diharapkan mampu:</p><ul class="ob">
+<li>Memahami pengertian dan konsep dasar matriks.</li><li>Menjelaskan unsur-unsur dan ordo matriks.</li><li>Mengidentifikasi jenis-jenis matriks.</li><li>Menentukan kesamaan dua matriks.</li><li>Melakukan operasi penjumlahan dan pengurangan matriks.</li><li>Melakukan perkalian matriks dengan bilangan real.</li><li>Memahami dan menyelesaikan perkalian dua matriks sederhana.</li><li>Menyelesaikan permasalahan kontekstual yang berkaitan dengan matriks.</li></ul></div>
+<button class="btn o" onclick="go('menu')">Kembali</button><button class="btn g" onclick="mi=0;mp();go('materi')">Lanjut ke Materi</button></section>
+
+<section class="scr" id="materi"><div class="card"><h2 id="mh"></h2><div id="mb"></div></div>
+<div class="nav"><span><button class="btn o" id="mk">Kembali</button><button class="btn" id="mn">Selanjutnya</button></span><span id="mpg"></span><button class="btn g" onclick="go('setup')">Latihan</button></div></section>
+
+<section class="scr" id="setup"><div class="card"><h2>Siapkan Permainan</h2>
+<label for="n1">Nama pemain (bidak biru)</label><input type="text" id="n1" maxlength="20" placeholder="Pemain 1">
+<div id="n2w" style="display:none"><label for="n2">Nama pemain 2 (bidak merah)</label><input type="text" id="n2" maxlength="20" placeholder="Pemain 2"></div>
+<p>Mode permainan</p><label class="rd"><input type="radio" name="mode" value="1" checked> 1 pemain lawan komputer</label><label class="rd"><input type="radio" name="mode" value="2"> 2 pemain bergantian</label>
+<p>Tingkat kesulitan</p><div id="lvs"><button class="lvb on" data-l="1">Level 1 · Mudah</button><button class="lvb" data-l="2">Level 2 · Sedang</button><button class="lvb" data-l="3">Level 3 · Sulit</button></div></div>
+<button class="btn o" onclick="go('materi')">Kembali ke Materi</button><button class="btn g" id="go">Mulai Main</button></section>
+
+<section class="scr" id="game"><div class="gm"><div id="bw"><div id="bd"></div><div id="pl"></div></div>
+<div><div id="ev"></div><div id="sc"></div>
+<p style="margin:8px 0 4px">Soal dijawab: <b id="cnt">0</b> · Progres permainan: <b id="prg">0%</b></p><div class="bar"><div id="bar"></div></div>
+<p style="margin-top:14px"><button class="btn o sm" onclick="openM('help')">Petunjuk</button><button class="btn o sm" id="endn">Selesai &amp; Refleksi</button><button class="btn o sm" id="lv">Menu</button></p></div></div></section>
+
+<section class="scr" id="refleksi"><div class="card"><h2>Refleksi Pembelajaran</h2><p>Pilih emoji (😞 = kurang sampai 🤩 = sangat) atau isi sesuai pendapatmu.</p><div id="rf"></div></div>
+<button class="btn g" id="rs">Lihat Hasil Akhir</button></section>
+
+<section class="scr" id="hasil"><h2>Hasil Akhir</h2><div id="hs"></div><button class="btn g" onclick="go('setup')">Ulangi Permainan</button><button class="btn o" onclick="go('menu')">Menu Utama</button></section>
+
+<div class="ov" id="help"><div class="card md"><h2>Petunjuk Permainan</h2><ul class="ob">
+<li>Biru bermain dari bawah, merah dari atas. Bidak bergerak serong ke depan di kotak gelap; bidak yang sampai ujung papan menjadi raja (♛) dan bisa bergerak ke segala arah serong.</li>
+<li>Klik bidak yang bercahaya emas, lalu jawab soal matriks.</li>
+<li>Jawaban benar: bidak boleh bergerak (+10 poin). Pilih kotak hijau sebagai tujuan.</li>
+<li>Jika ada bidak lawan yang bisa dilompati, kamu wajib melompat. Soalnya berupa soal tantangan dengan poin 20. Lompatan beruntun tidak perlu soal baru.</li>
+<li>Jawaban benar berturut-turut (3 kali atau lebih) memberi bonus poin.</li>
+<li>Jawaban salah: bidak tidak bergerak, kamu melihat pembahasan, lalu giliran berpindah.</li>
+<li>Menang jika semua bidak lawan habis atau lawan tidak bisa bergerak.</li></ul><button class="btn g" onclick="closeM('help')">Mengerti</button></div></div>
+<div class="ov" id="qm"><div class="card md"><span class="tag" id="qh"></span><p id="qq" style="font-size:1.1rem"></p><div id="qo"></div><div id="qf"></div><button class="btn g" id="qn" style="display:none"></button></div></div>
+<div class="ov" id="wm"><div class="card md" style="text-align:center"><h2 id="wt"></h2><p id="wp"></p><button class="btn" id="wnx">Level Berikutnya</button><button class="btn g" id="wrf">Lanjut ke Refleksi</button></div></div>
+
+<script>
+const $=s=>document.querySelector(s),R=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=R(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const mh=M=>`<span class="mx"><i style="grid-template-columns:repeat(${M[0].length},auto)">${M.map(r=>r.map(v=>`<b>${v}</b>`).join('')).join('')}</i></span>`;
+const mat=(r,c,lo,hi)=>Array.from({length:r},()=>Array.from({length:c},()=>R(lo,hi)));
+const op=(A,B,f)=>A.map((r,i)=>r.map((v,j)=>f(v,B[i][j])));
+const mul=(A,B)=>A.map(r=>B[0].map((_,j)=>r.reduce((s,v,k)=>s+v*B[k][j],0)));
+const LN={1:'Mudah',2:'Sedang',3:'Sulit'};
+const SC=['menu','tujuan','materi','setup','game','refleksi','hasil'];
+function go(id){SC.forEach(s=>$('#'+s).classList.toggle('on',s===id));scrollTo(0,0)}
+const openM=id=>$('#'+id).classList.add('on'),closeM=id=>$('#'+id).classList.remove('on');
+$('#art').innerHTML=mh([['<s class="dr"></s>','<s class="db"></s>'],['<s class="db"></s>','<s class="dr"></s>']]);
+
+/* ===== MATERI ===== */
+const MT=[
+['A. Pengertian Matriks',`<p><b>Matriks</b> adalah susunan bilangan yang disusun dalam <b>baris</b> dan <b>kolom</b> serta ditulis di dalam tanda kurung. Bilangan di dalamnya disebut <b>elemen</b>.</p><p class="ex">Contoh: A = ${mh([[1,2],[3,4]])}</p>`],
+['B. Ordo Matriks',`<p><b>Baris</b> adalah susunan elemen mendatar dan <b>kolom</b> adalah susunan elemen tegak. <b>Ordo</b> ditulis <i>m</i> × <i>n</i> (banyak baris × banyak kolom). Elemen pada baris ke-<i>i</i> dan kolom ke-<i>j</i> ditulis a<sub>ij</sub>.</p><div class="row"><span>${mh([[1,2],[3,4]])}<br>Ordo 2 × 2</span><span>${mh([[1,2,3],[4,5,6]])}<br>Ordo 2 × 3</span><span>${mh([[1,2],[3,4],[5,6]])}<br>Ordo 3 × 2</span></div>`],
+['C. Jenis-Jenis Matriks',`<div class="gr"><div><b>Matriks baris</b><br>${mh([[2,5,7]])}<br><small>hanya satu baris</small></div><div><b>Matriks kolom</b><br>${mh([[2],[5],[7]])}<br><small>hanya satu kolom</small></div><div><b>Matriks persegi</b><br>${mh([[1,2],[3,4]])}<br><small>baris = kolom</small></div><div><b>Matriks nol</b><br>${mh([[0,0],[0,0]])}<br><small>semua elemen nol</small></div><div><b>Matriks identitas</b><br>${mh([[1,0],[0,1]])}<br><small>diagonal utama 1, lainnya 0</small></div><div><b>Matriks diagonal</b><br>${mh([[3,0],[0,5]])}<br><small>elemen di luar diagonal utama nol</small></div><div><b>Segitiga atas</b><br>${mh([[1,2,3],[0,4,5],[0,0,6]])}<br><small>elemen di bawah diagonal utama nol</small></div><div><b>Segitiga bawah</b><br>${mh([[1,0,0],[2,3,0],[4,5,6]])}<br><small>elemen di atas diagonal utama nol</small></div></div>`],
+['D. Kesamaan Dua Matriks',`<p>Dua matriks A dan B dikatakan <b>sama</b> (A = B) jika <b>ordonya sama</b> dan <b>elemen-elemen yang seletak bernilai sama</b>.</p><p class="ex">Contoh: ${mh([['x',2],[3,'y']])} = ${mh([[5,2],[3,7]])}<br>Maka x = 5 dan y = 7.</p>`],
+['E1. Penjumlahan dan Pengurangan',`<p>Syarat: kedua matriks berordo sama. Rumus: A ± B = [a<sub>ij</sub> ± b<sub>ij</sub>].</p><p class="ex">Diketahui A = ${mh([[2,3],[1,4]])} dan B = ${mh([[1,2],[3,1]])}</p><p>A + B = ${mh([['2+1','3+2'],['1+3','4+1']])} = ${mh([[3,5],[4,5]])}</p><p>A − B = ${mh([['2−1','3−2'],['1−3','4−1']])} = ${mh([[1,1],['−2',3]])}</p>`],
+['E2. Perkalian dengan Bilangan Real',`<p>Rumus: k · A = [k · a<sub>ij</sub>]. Setiap elemen dikalikan dengan k.</p><p class="ex">Jika C = ${mh([[2,4],[3,5]])}, maka<br>2C = ${mh([['2·2','2·4'],['2·3','2·5']])} = ${mh([[4,8],[6,10]])}</p>`],
+['E3. Perkalian Dua Matriks',`<p>Syarat: banyak kolom A = banyak baris B. Jika A berordo <i>m</i> × <i>n</i> dan B berordo <i>n</i> × <i>p</i>, maka AB berordo <i>m</i> × <i>p</i>. Setiap elemen AB diperoleh dari <b>baris A × kolom B</b>.</p><p class="ex">A = ${mh([[1,2],[3,4]])}, B = ${mh([[2,0],[1,3]])}<br><br>AB = ${mh([['1·2+2·1','1·0+2·3'],['3·2+4·1','3·0+4·3']])} = ${mh([[4,6],[10,12]])}</p><p>Catatan: pada umumnya AB ≠ BA.</p>`]];
+let mi=0;
+function mp(){$('#mh').textContent=MT[mi][0];$('#mb').innerHTML=MT[mi][1];$('#mn').disabled=mi===MT.length-1;$('#mpg').textContent=`${mi+1} / ${MT.length}`}
+$('#mk').onclick=()=>{if(mi>0){mi--;mp()}else go('tujuan')};
+$('#mn').onclick=()=>{if(mi<MT.length-1){mi++;mp()}};
+
+/* ===== BANK SOAL ===== */
+function qs(q,o,c,ex){o=shuf(o.slice());return{q,o,a:o.indexOf(c),ex}}
+function qt(q,c,W,ex){const o=[c];for(const w of W)if(!o.includes(w))o.push(w);return qs(q,o.slice(0,4),c,ex)}
+function qn(q,c,pool,ex){const o=[c];for(const v of pool)if(!o.includes(v))o.push(v);for(let d=1;o.length<4;d++)if(!o.includes(c+d))o.push(c+d);return qs(q,o.slice(0,4),c,ex)}
+function qm(q,C,W,ex){const seen=new Set([JSON.stringify(C)]),o=[C];
+ for(const w of W){const k=JSON.stringify(w);if(!seen.has(k)){seen.add(k);o.push(w)}}
+ for(let g=0;o.length<4&&g<80;g++){const w=C.map(r=>r.slice());w[R(0,w.length-1)][R(0,w[0].length-1)]+=R(1,3)*(R(0,1)?1:-1);const k=JSON.stringify(w);if(!seen.has(k)){seen.add(k);o.push(w)}}
+ return qs(q,o.slice(0,4).map(mh),mh(C),ex)}
+const st=a=>()=>qt(...a);
+const gOrdo=()=>{const r=R(2,3);let c=R(2,4);while(c===r)c=R(2,4);const M=mat(r,c,1,9);return qt(`Tentukan ordo matriks A = ${mh(M)}`,`${r} × ${c}`,[`${c} × ${r}`,`${r+1} × ${c}`,`${r} × ${c+1}`],`Matriks A memiliki ${r} baris dan ${c} kolom, jadi ordonya ${r} × ${c}.`)};
+const gBK=()=>{const r=R(2,3);let c=R(2,4);while(c===r)c=R(2,4);const M=mat(r,c,1,9);return qt(`Berapa jumlah baris dan kolom pada matriks A = ${mh(M)}`,`${r} baris dan ${c} kolom`,[`${c} baris dan ${r} kolom`,`${r} baris dan ${c+1} kolom`,`${r+1} baris dan ${c} kolom`],`Baris dihitung mendatar dan kolom dihitung tegak: ada ${r} baris dan ${c} kolom.`)};
+const gElem=()=>{const M=mat(3,3,1,9),i=R(0,2);let j=R(0,2);while(j===i)j=R(0,2);return qn(`Pada matriks A = ${mh(M)}, tentukan nilai elemen a<sub>${i+1}${j+1}</sub>.`,M[i][j],[M[j][i],M[i][i],M[j][j]],`Elemen a<sub>${i+1}${j+1}</sub> berada di baris ke-${i+1} dan kolom ke-${j+1}, yaitu ${M[i][j]}.`)};
+const gAdd=()=>{const c=R(2,3),A=mat(2,c,0,9),B=mat(2,c,0,9),S=op(A,B,(a,b)=>a+b);return qm(`Diketahui A = ${mh(A)} dan B = ${mh(B)}. Tentukan A + B.`,S,[op(A,B,(a,b)=>a-b),op(A,B,(a,b)=>a*b)],`Jumlahkan elemen yang seletak: A + B = ${mh(S)}.`)};
+const gSub=()=>{const c=R(2,3),A=mat(2,c,0,9),B=mat(2,c,0,9),S=op(A,B,(a,b)=>a-b);return qm(`Diketahui A = ${mh(A)} dan B = ${mh(B)}. Tentukan A − B.`,S,[op(A,B,(a,b)=>a+b),op(B,A,(a,b)=>a-b)],`Kurangkan elemen yang seletak: A − B = ${mh(S)}.`)};
+const gSca=()=>{const k=R(2,4),C=mat(2,2,1,6),S=C.map(r=>r.map(v=>k*v));return qm(`Diketahui matriks C = ${mh(C)}. Tentukan ${k}C.`,S,[C.map(r=>r.map(v=>v+k)),[[k*C[0][0],C[0][1]],[C[1][0],C[1][1]]]],`Setiap elemen dikalikan ${k}: ${k}C = ${mh(S)}.`)};
+const EXJ={nol:'Semua elemennya bernilai nol.',identitas:'Diagonal utamanya bernilai 1 dan elemen lainnya 0.',diagonal:'Elemen di luar diagonal utama bernilai nol, sedangkan diagonal utamanya tidak semuanya 1.',baris:'Hanya memiliki satu baris (ordo 1 × n).',kolom:'Hanya memiliki satu kolom (ordo m × 1).'};
+const gJenis=()=>{const T=['nol','identitas','diagonal','baris','kolom'],t=T[R(0,4)],a=R(2,9),b=R(2,9),c=R(2,9);
+ const M={nol:[[0,0],[0,0]],identitas:[[1,0],[0,1]],diagonal:[[a,0,0],[0,b,0],[0,0,c]],baris:[[a,b,c]],kolom:[[a],[b],[c]]}[t];
+ let W=T.filter(x=>x!==t);if(t==='nol'||t==='identitas')W=W.filter(x=>x!=='diagonal');
+ return qt(`Matriks A = ${mh(M)} termasuk jenis matriks ...`,'matriks '+t,shuf(W).map(x=>'matriks '+x),`Matriks A adalah matriks ${t}. ${EXJ[t]}`)};
+const gMul=()=>{const A=mat(2,2,0,4),B=mat(2,2,0,4),C=mul(A,B);return qm(`Diketahui A = ${mh(A)} dan B = ${mh(B)}. Tentukan hasil perkalian AB.`,C,[op(A,B,(a,b)=>a*b),mul(B,A),op(A,B,(a,b)=>a+b)],`Kalikan baris A dengan kolom B. Contoh elemen baris 1 kolom 1: ${A[0][0]}·${B[0][0]} + ${A[0][1]}·${B[1][0]} = ${C[0][0]}. Hasilnya AB = ${mh(C)}.`)};
+const gOrdoAB=()=>{const [m,n,p]=shuf([2,3,4,5]);return qt(`Matriks A berordo ${m} × ${n} dan matriks B berordo ${n} × ${p}. Tentukan ordo hasil perkalian AB.`,`${m} × ${p}`,[`${p} × ${m}`,`${n} × ${n}`,`${m} × ${n}`,`${n} × ${p}`],`Pada perkalian (${m} × ${n})(${n} × ${p}), banyak kolom A sama dengan banyak baris B, sehingga hasilnya berordo ${m} × ${p}.`)};
+const gXY=()=>{const a=R(1,9);let b=R(1,9);while(b===a)b=R(1,9);return qt(`Tentukan nilai x dan y jika dua matriks berikut sama: A = ${mh([['x',2],[3,'y']])} dan B = ${mh([[a,2],[3,b]])}.`,`x = ${a} dan y = ${b}`,[`x = ${b} dan y = ${a}`,`x = ${a} dan y = ${a}`,`x = ${a+1} dan y = ${b}`,`x = ${a} dan y = ${b+1}`],`Dua matriks sama jika elemen seletak sama, maka x = ${a} dan y = ${b}.`)};
+const gMix=()=>{const k=R(2,3),A=mat(2,2,0,5),B=mat(2,2,0,5),kA=A.map(r=>r.map(v=>k*v)),S=op(kA,B,(a,b)=>a-b);return qm(`Diketahui A = ${mh(A)} dan B = ${mh(B)}. Tentukan ${k}A − B.`,S,[op(kA,B,(a,b)=>a+b),op(A,B,(a,b)=>a-b),op(A,B.map(r=>r.map(v=>k*v)),(a,b)=>a-b)],`Hitung ${k}A = ${mh(kA)} dahulu, lalu kurangkan B: ${k}A − B = ${mh(S)}.`)};
+const gCtx=()=>{const P=mat(2,2,1,5),p=R(2,5),q=R(3,9),Q=[[p],[q]],C=mul(P,Q);return qm(`Matriks P = ${mh(P)} menyatakan banyak pensil (kolom 1) dan buku (kolom 2) yang dibeli Andi (baris 1) dan Budi (baris 2). Harga satu pensil dan satu buku (dalam ribuan rupiah) adalah Q = ${mh(Q)}. Tentukan matriks PQ yang menyatakan total pembayaran Andi dan Budi.`,C,[[[C[1][0]],[C[0][0]]],[[P[0][0]*p+P[1][0]*q],[P[0][1]*p+P[1][1]*q]]],`Andi membayar ${P[0][0]}·${p} + ${P[0][1]}·${q} = ${C[0][0]} ribu dan Budi membayar ${P[1][0]}·${p} + ${P[1][1]}·${q} = ${C[1][0]} ribu. Jadi PQ = ${mh(C)}.`)};
+const P={
+1:[st(['Apa yang dimaksud dengan matriks?','Susunan bilangan dalam baris dan kolom yang ditulis di dalam tanda kurung',['Deretan bilangan yang hanya terdiri atas satu baris','Kumpulan bilangan yang urutannya tidak penting','Hasil kali dua bilangan real'],'Matriks adalah susunan bilangan yang disusun dalam baris dan kolom serta ditulis di dalam tanda kurung.']),
+ st(['Matriks yang semua elemennya bernilai nol disebut matriks ...','nol',['identitas','baris','kolom'],'Matriks yang seluruh elemennya nol dinamakan matriks nol.']),
+ st(['Matriks yang banyak baris dan banyak kolomnya sama disebut matriks ...','persegi',['baris','kolom','transpos'],'Jika banyak baris sama dengan banyak kolom, matriks itu disebut matriks persegi.']),
+ st(['Matriks berordo 1 × 3 termasuk matriks ...','baris',['kolom','persegi','identitas'],'Ordo 1 × 3 berarti hanya ada satu baris, sehingga disebut matriks baris.']),
+ st(['Pada matriks identitas, semua elemen diagonal utamanya bernilai ...','1',['0','2','−1'],'Matriks identitas memiliki elemen diagonal utama 1 dan elemen lainnya 0.']),
+ st(['Matriks dengan 3 baris dan 2 kolom memiliki ordo ...','3 × 2',['2 × 3','3 × 3','2 × 2'],'Ordo ditulis baris × kolom, yaitu 3 × 2.']),
+ st(['Pada penulisan ordo m × n, huruf n menyatakan banyaknya ...','kolom',['baris','elemen','diagonal'],'Ordo m × n berarti m baris dan n kolom.']),gOrdo,gOrdo,gBK,gBK,gElem,gElem],
+2:[st(['Dua matriks A dan B dapat dijumlahkan jika ...','ordo A sama dengan ordo B',['banyak kolom A sama dengan banyak baris B','keduanya matriks persegi saja','jumlah elemen A lebih banyak dari B'],'Penjumlahan dan pengurangan hanya dapat dilakukan pada matriks yang ordonya sama.']),
+ st(['Dua matriks dikatakan sama jika ...','ordonya sama dan elemen-elemen yang seletak bernilai sama',['jumlah semua elemennya sama','elemen pertamanya sama','banyak barisnya sama saja'],'Dua matriks sama jika ordonya sama dan semua elemen yang seletak sama.']),
+ st(['Matriks segitiga atas adalah matriks persegi yang ...','semua elemen di bawah diagonal utama bernilai nol',['semua elemen di atas diagonal utama bernilai nol','semua elemennya bernilai nol','semua elemen diagonal utamanya bernilai 1'],'Pada matriks segitiga atas, elemen-elemen di bawah diagonal utama bernilai nol.']),
+ gAdd,gAdd,gSub,gSub,gSca,gSca,gJenis,gJenis],
+3:[st(['Perkalian matriks A × B dapat dilakukan jika ...','banyak kolom A sama dengan banyak baris B',['banyak baris A sama dengan banyak baris B','ordo A sama dengan ordo B','keduanya matriks persegi saja'],'Syarat perkalian AB: banyak kolom A sama dengan banyak baris B.']),
+ st(['Jika A dan B matriks persegi berordo sama, pernyataan yang benar adalah ...','AB belum tentu sama dengan BA',['AB selalu sama dengan BA','AB tidak dapat ditentukan','A + B tidak dapat ditentukan'],'Perkalian matriks tidak bersifat komutatif, jadi pada umumnya AB ≠ BA.']),
+ st(['Jika I matriks identitas dan A matriks persegi berordo sama, maka A × I = ...','A',['I','2A','−A'],'Matriks identitas adalah unsur identitas perkalian matriks, sehingga AI = A.']),
+ gMul,gMul,gOrdoAB,gXY,gMix,gCtx,gCtx]};
+const deck={1:[],2:[],3:[]};
+const nextQ=l=>{if(!deck[l].length)deck[l]=shuf(P[l].map((_,i)=>i));return P[l][deck[l].pop()]()};
+
+/* ===== SUARA ===== */
+let AC=null,musOn=false,mt=null,mn=0;
+function ac(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==='suspended')AC.resume();return AC}
+function tone(f,t=.15,ty='sine',v=.08,d=0){const a=ac();if(!a)return;const o=a.createOscillator(),g=a.createGain(),s=a.currentTime+d;o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.001,s+t);o.connect(g);g.connect(a.destination);o.start(s);o.stop(s+t)}
+function sfx(k){({ok:()=>{tone(660,.12);tone(880,.2,'sine',.08,.12)},no:()=>tone(220,.3,'sawtooth',.05),mv:()=>tone(440,.08,'triangle'),cap:()=>{tone(300,.1,'square',.05);tone(500,.15,'square',.05,.1)},win:()=>[523,659,784,1047].forEach((f,i)=>tone(f,.25,'triangle',.08,i*.15))})[k]()}
+const MEL=[262,330,392,330,294,370,440,370,262,330,392,523,494,392,330,294];
+$('#mus').onclick=()=>{musOn=!musOn;$('#mus').textContent='🎵 Musik: '+(musOn?'Nyala':'Mati');$('#mus').setAttribute('aria-pressed',musOn);if(musOn){ac();mt=setInterval(()=>tone(MEL[mn++%MEL.length],.35,'triangle',.03),380)}else clearInterval(mt)};
+function pop(t){const d=document.createElement('div');d.className='pop';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),1000)}
+function conf(){for(let i=0;i<80;i++){const d=document.createElement('i');d.className='cf';d.style.cssText=`left:${R(0,100)}vw;background:hsl(${R(0,360)} 90% 60%);animation-duration:${R(20,45)/10}s;animation-delay:${R(0,10)/10}s`;document.body.appendChild(d);setTimeout(()=>d.remove(),5500)}}
+
+/* ===== SETUP ===== */
+let LV=1,G=null;const DONE=new Set();
+function setLv(){document.querySelectorAll('.lvb').forEach(b=>b.classList.toggle('on',+b.dataset.l===LV))}
+$('#lvs').onclick=e=>{const b=e.target.closest('.lvb');if(b){LV=+b.dataset.l;setLv()}};
+document.querySelectorAll('input[name=mode]').forEach(i=>i.onchange=()=>{$('#n2w').style.display=$('input[name=mode]:checked').value==='2'?'':'none'});
+for(let r=0;r<8;r++)for(let c=0;c<8;c++){const d=document.createElement('div');d.className='cl '+((r+c)%2?'dk':'lt');d.dataset.r=r;d.dataset.c=c;$('#bd').appendChild(d)}
+$('#bd').onclick=e=>{const t=e.target.closest('.cl');if(t&&G)clickCell(+t.dataset.r,+t.dataset.c)};
+const cell=(r,c)=>$('#bd').children[r*8+c];
+const place=p=>{p.el.style.left=p.c*12.5+'%';p.el.style.top=p.r*12.5+'%'};
+const isAI=()=>G.mode==='1'&&G.turn==='r';
+const msg=t=>{$('#ev').innerHTML=t};
+function T(fn,ms){const my=G;setTimeout(()=>{if(G===my&&!G.over)fn()},ms)}
+
+function startGame(){
+ const mode=$('input[name=mode]:checked').value;
+ G={mode,lv:LV,board:Array.from({length:8},()=>Array(8).fill(null)),pcs:[],turn:'b',sel:null,dst:[],unl:false,chain:null,busy:false,over:false,win:null,cnt:0,
+  P:{b:{n:$('#n1').value.trim()||'Pemain 1',s:0,ok:0,no:0,st:0},r:{n:mode==='1'?'Komputer':($('#n2').value.trim()||'Pemain 2'),s:0,ok:0,no:0,st:0}}};
+ $('#pl').innerHTML='';
+ for(let r=0;r<8;r++)for(let c=0;c<8;c++)if((r+c)%2===1&&(r<3||r>4)){const p={r,c,col:r<3?'r':'b',k:false,el:document.createElement('div')};p.el.className='pc '+p.col;p.el.innerHTML='<i></i>';place(p);$('#pl').appendChild(p.el);G.board[r][c]=p;G.pcs.push(p)}
+ closeM('wm');go('game');updUI();hint();
+ msg(`Level ${LN[LV]}. Giliran <b>${esc(G.P.b.n)}</b>: klik bidak yang bercahaya emas, lalu jawab soalnya.`)}
+$('#go').onclick=()=>{ac();startGame()};
+
+/* ===== ATURAN DAM ===== */
+const inb=(r,c)=>r>=0&&r<8&&c>=0&&c<8;
+const dirs=p=>p.k?[[1,1],[1,-1],[-1,1],[-1,-1]]:p.col==='r'?[[1,1],[1,-1]]:[[-1,1],[-1,-1]];
+function mv(p){const s=[],j=[];for(const[dr,dc]of dirs(p)){const r=p.r+dr,c=p.c+dc;if(!inb(r,c))continue;const q=G.board[r][c];if(!q)s.push({r,c});else if(q.col!==p.col){const r2=r+dr,c2=c+dc;if(inb(r2,c2)&&!G.board[r2][c2])j.push({r:r2,c:c2,cr:r,cc:c})}}return{s,j}}
+function legal(col){const all=G.pcs.filter(p=>p.col===col).map(p=>({p,...mv(p)})),hj=all.some(x=>x.j.length);return all.filter(x=>hj?x.j.length:x.s.length).map(x=>({p:x.p,m:hj?x.j:x.s,jump:hj}))}
+
+function updUI(){const nb=G.pcs.filter(p=>p.col==='b').length,nr=G.pcs.length-nb;
+ $('#sc').innerHTML=['b','r'].map(c=>{const q=G.P[c];return `<div class="pcd ${G.turn===c&&!G.over?'act':''}"><div><span class="dot ${c}"></span> <b>${esc(q.n)}</b><br><small>Bidak: ${c==='b'?nb:nr} · ✔ ${q.ok} · ✘ ${q.no}${q.st>=2?` · 🔥×${q.st}`:''}</small></div><div class="pts">${q.s}</div></div>`}).join('');
+ $('#cnt').textContent=G.cnt;const pg=Math.round((24-nb-nr)/24*100);$('#prg').textContent=pg+'%';$('#bar').style.width=pg+'%'}
+function hint(){for(const d of $('#bd').children)d.className='cl '+((+d.dataset.r+ +d.dataset.c)%2?'dk':'lt');
+ G.pcs.forEach(p=>p.el.classList.toggle('sel',G.unl&&p===G.sel));
+ if(G.over)return;
+ if(G.unl){cell(G.sel.r,G.sel.c).classList.add('sel');G.dst.forEach(d=>cell(d.r,d.c).classList.add('dest'))}
+ else if(!isAI())legal(G.turn).forEach(x=>cell(x.p.r,x.p.c).classList.add('can'))}
+
+function clickCell(r,c){
+ if(G.over||G.busy||isAI())return;
+ if(G.unl){const m=G.dst.find(d=>d.r===r&&d.c===c);if(m)doMove(G.sel,m);return}
+ const q=G.board[r][c];
+ if(q&&q.col===G.turn){const Ls=legal(G.turn),L=Ls.find(x=>x.p===q);
+  if(!L){msg(Ls.some(x=>x.jump)?'⚠️ Kamu wajib melompat memakan bidak lawan. Pilih bidak yang bercahaya.':'⚠️ Bidak ini tidak bisa bergerak. Pilih bidak yang bercahaya.');return}
+  G.sel=q;G.dst=L.m;G.jump=L.jump;ask(L.jump)}}
+
+function ask(jump){G.busy=true;G.ans=false;G.qj=jump;const lv=jump?Math.min(G.lv+1,3):G.lv;G.Q=nextQ(lv);
+ $('#qh').textContent=`${G.P[G.turn].n} · ${jump?'⚔️ Tantangan lompatan (+20 poin)':'Soal '+LN[lv]+' (+10 poin)'}`;
+ $('#qq').innerHTML=G.Q.q;
+ $('#qo').innerHTML=G.Q.o.map((o,i)=>`<button class="op" data-i="${i}"><b>${'ABCD'[i]}.</b> ${o}</button>`).join('');
+ $('#qf').innerHTML='';$('#qn').style.display='none';openM('qm')}
+$('#qo').onclick=e=>{const b=e.target.closest('.op');if(b&&!G.ans)answer(+b.dataset.i)};
+function answer(i){G.ans=true;const Q=G.Q,q=G.P[G.turn],ok=i===Q.a;
+ [...$('#qo').children].forEach((b,k)=>b.classList.add(k===Q.a?'ok':k===i?'no':'dim'));
+ if(ok){q.ok++;q.st++;const pt=G.qj?20:10,bn=q.st>=3?(q.st-2)*5:0;q.s+=pt+bn;sfx('ok');pop('+'+(pt+bn));
+  $('#qf').innerHTML=`<p class="fok">✅ Benar! +${pt} poin${bn?` dan bonus beruntun +${bn}`:''}</p><p>${Q.ex}</p>`;G.unl=true}
+ else{q.no++;q.st=0;sfx('no');$('#qf').innerHTML=`<p class="fno">❌ Belum tepat. Jawaban yang benar: ${Q.o[Q.a]}</p><p>${Q.ex}</p>`;G.unl=false}
+ G.cnt++;$('#qn').textContent=ok?'Pilih tujuan bidak':'Giliran berpindah';$('#qn').style.display='';updUI()}
+$('#qn').onclick=()=>{closeM('qm');G.busy=false;if(G.unl){hint();msg('Benar! Klik kotak hijau untuk memindahkan bidak.')}else{G.sel=null;endTurn()}};
+
+function doMove(p,m){G.busy=true;G.board[p.r][p.c]=null;const jp='cr' in m;
+ if(jp){const q=G.board[m.cr][m.cc];G.board[m.cr][m.cc]=null;G.pcs=G.pcs.filter(x=>x!==q);q.el.classList.add('gone');setTimeout(()=>q.el.remove(),500);sfx('cap')}else sfx('mv');
+ p.r=m.r;p.c=m.c;G.board[m.r][m.c]=p;place(p);
+ let king=false;if(!p.k&&((p.col==='b'&&p.r===0)||(p.col==='r'&&p.r===7))){p.k=true;king=true;p.el.classList.add('k')}
+ let more=false;if(jp&&!king){const x=mv(p).j;if(x.length){more=true;G.chain=p;G.sel=p;G.dst=x;G.unl=true}}
+ updUI();hint();
+ T(()=>{if(more){if(isAI())T(()=>doMove(p,G.dst[R(0,G.dst.length-1)]),450);else{G.busy=false;hint();msg('Lompat lagi! Klik kotak hijau berikutnya.')}return}
+  G.busy=false;G.unl=false;G.sel=null;G.chain=null;endTurn()},520)}
+
+function endTurn(){if(G.over)return;G.turn=G.turn==='b'?'r':'b';G.unl=false;G.sel=null;G.chain=null;G.busy=false;
+ const L=legal(G.turn);
+ if(!L.length){finish(G.turn==='b'?'r':'b');return}
+ updUI();hint();
+ if(isAI()){G.busy=true;msg('🤖 Giliran Komputer…');T(aiTurn,900)}
+ else msg(`Giliran <b>${esc(G.P[G.turn].n)}</b> (${G.turn==='b'?'biru':'merah'}): pilih bidak yang bercahaya${L[0].jump?'. Kamu wajib melompat memakan bidak lawan!':'.'}`)}
+
+function aiTurn(){const L=legal('r'),x=L[R(0,L.length-1)],jump=x.jump,q=G.P.r,pr=[.55,.7,.85][G.lv-1]-(jump?.1:0);
+ G.cnt++;
+ if(Math.random()<pr){q.ok++;q.st++;const pt=jump?20:10,bn=q.st>=3?(q.st-2)*5:0;q.s+=pt+bn;sfx('ok');msg(`🤖 Komputer menjawab benar (+${pt+bn} poin).`);updUI();
+  G.sel=x.p;const m=x.m[R(0,x.m.length-1)];T(()=>doMove(x.p,m),800)}
+ else{q.no++;q.st=0;sfx('no');msg('🤖 Komputer salah menjawab, giliran berpindah ke kamu.');updUI();T(()=>endTurn(),1200)}}
+
+function finish(w){G.over=true;G.win=w;G.busy=false;hint();updUI();
+ const lose=G.mode==='1'&&w==='r';
+ $('#wt').textContent=lose?'Komputer menang':'🎉 Selamat, '+G.P[w].n+' menang!';
+ $('#wp').textContent=lose?'Jangan menyerah! Pelajari materinya lagi, lalu tantang komputer sekali lagi.':'Kamu berhasil menaklukkan papan matriks. Hebat sekali!';
+ if(G.mode==='1'&&w==='b')DONE.add(G.lv);
+ $('#wnx').style.display=(G.mode==='1'&&w==='b'&&G.lv<3)?'':'none';
+ if(lose)sfx('no');else{sfx('win');conf()}
+ openM('wm')}
+$('#wnx').onclick=()=>{LV=G.lv+1;setLv();startGame()};
+$('#wrf').onclick=()=>{closeM('wm');go('refleksi')};
+$('#endn').onclick=()=>{if(!G.over){G.over=true;G.busy=false;closeM('qm');hint()}go('refleksi')};
+$('#lv').onclick=()=>{if(G){G.over=true;closeM('qm')}go('menu')};
+
+/* ===== REFLEKSI & HASIL ===== */
+const RF=[['Apakah media pembelajaran MATRIKS QUEST menarik untuk dimainkan?','s'],['Apakah permainan ini membantu kamu memahami materi matriks?','s'],['Materi matriks apa yang paling mudah kamu pahami?','t'],['Materi apa yang masih sulit kamu pahami?','t'],['Apakah sistem permainan catur dam membuat belajar matematika menjadi lebih menyenangkan?','s'],['Apa kesan dan pesan kamu setelah memainkan media pembelajaran ini?','c']];
+const TP=['Pengertian matriks','Ordo matriks','Jenis-jenis matriks','Kesamaan dua matriks','Penjumlahan dan pengurangan','Perkalian dengan bilangan real','Perkalian dua matriks','Soal kontekstual','Belum ada'];
+const REF={};
+$('#rf').innerHTML=RF.map((q,i)=>`<p><b>${i+1}. ${q[0]}</b></p>`+(q[1]==='s'?`<div class="em" data-k="${i}">${['😞','🙁','😐','🙂','🤩'].map((e,j)=>`<button data-v="${j+1}" aria-label="Nilai ${j+1} dari 5">${e}</button>`).join('')}</div>`:q[1]==='t'?`<select data-k="${i}" aria-label="Pilih materi"><option value="">Pilih materi…</option>${TP.map(t=>`<option>${t}</option>`).join('')}</select>`:`<textarea rows="3" data-k="${i}" placeholder="Tulis komentarmu di sini…"></textarea>`)).join('');
+$('#rf').onclick=e=>{const b=e.target.closest('.em button');if(!b)return;const w=b.parentNode;[...w.children].forEach(x=>x.classList.toggle('on',x===b));REF[w.dataset.k]=+b.dataset.v};
+$('#rf').oninput=e=>{const k=e.target.dataset.k;if(k!==undefined)REF[k]=e.target.value};
+function showRes(){const ps=G.mode==='1'?['b']:['b','r'];
+ const card=c=>{const q=G.P[c],t=q.ok+q.no,pc=t?Math.round(q.ok/t*100):0,m=pc>=80?'Luar biasa! Kamu sudah menguasai matriks. Tantang dirimu di level berikutnya!':pc>=60?'Bagus sekali! Sedikit lagi sempurna. Ulangi materi yang masih terasa sulit.':'Jangan menyerah! Pelajari materi sekali lagi, lalu main lagi untuk hasil yang lebih baik.';
+  return `<div class="card"><h3>${esc(q.n)}</h3><div class="big">${q.s}<small> poin</small></div><div class="st"><div>✅ Benar<b>${q.ok}</b></div><div>❌ Salah<b>${q.no}</b></div><div>🎯 Keberhasilan<b>${pc}%</b></div></div>${G.mode==='1'?`<p>Level yang diselesaikan: <b>${DONE.size?[...DONE].sort().map(l=>LN[l]).join(', '):'belum ada'}</b></p>`:''}<p class="mot">${m}</p></div>`};
+ const w=G.win?(G.mode==='1'?(G.win==='b'?'🏆 Kamu menang melawan komputer!':'Komputer menang kali ini. Coba lagi!'):`🏆 Pemenang: ${esc(G.P[G.win].n)}`):'Permainan dihentikan sebelum selesai.';
+ const sv=[0,1,4].map(i=>REF[i]).filter(Boolean),av=sv.length?(sv.reduce((a,b)=>a+b)/sv.length).toFixed(1):'-';
+ $('#hs').innerHTML=`<div class="card"><h3>${w}</h3></div>`+ps.map(card).join('')+`<div class="card"><h3>Refleksimu</h3><p>Rata-rata penilaian: <b>${av}</b> / 5</p>${REF[2]?`<p>Paling mudah: ${esc(REF[2])}</p>`:''}${REF[3]?`<p>Masih sulit: ${esc(REF[3])}</p>`:''}${REF[5]?`<p>Kesan dan pesan: ${esc(String(REF[5]))}</p>`:''}</div>`}
+$('#rs').onclick=()=>{if(!G){go('menu');return}showRes();go('hasil')};
+</script></body></html>
